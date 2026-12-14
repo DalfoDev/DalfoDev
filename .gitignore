@@ -3,3 +3,5 @@ node_modules/
 __MACOSX
 .DS_Store
 .env
+cache/loc.json
+__pycache__/

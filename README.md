@@ -1,15 +1,15 @@
+<a href="https://github.com/DalfoDev">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="dark_mode.svg">
+    <source media="(prefers-color-scheme: light)" srcset="light_mode.svg">
+    <img alt="DalfoDev's GitHub profile card" src="dark_mode.svg">
+  </picture>
+</a>
+
+<!-- ============================================================
+     KOI POND: paste your existing koi pond section below this line
+     ============================================================ -->
+
 <div align="center">
-
-<img src="assets/header.svg" width="100%" alt="Dominic Alfonso">
-
-<img src="assets/links-title.svg" width="100%" alt="links">
-
-
-<a href="https://www.linkedin.com/in/dominic-alfonso/"><img src="assets/link-linkedin.svg" width="19%" alt="LinkedIn"></a>
-
-<img src="assets/stats.svg" width="100%" alt="GitHub stats">
-<img src="assets/city.svg" width="100%" alt="Contribution city">
-
-<img src="koi/koi.gif" width="100%" alt="My koi" />
-
+  <img src="koi/koi.gif" width="100%" alt="Animated GitHub contribution koi pond">
 </div>
