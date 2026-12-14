@@ -19,8 +19,8 @@
 <polygon points="0,0 169,0 179,10 179,80 0,80" fill="#0a141c" stroke="#0e3a46"/>
 <path d="M0 10V0H10M169 0L179 10" stroke="#00e5ff" stroke-width="1.5" fill="none"/>
 <text x="14" y="23" font-size="9" letter-spacing="1.4" fill="#5b7482">CONTRIBUTIONS 2026</text>
-<text x="14" y="54" font-size="30" font-weight="700" fill="#00e5ff" filter="url(#glow)">288</text>
-<text x="14" y="68" font-size="9" fill="#5b7482">498 all time</text>
+<text x="14" y="54" font-size="30" font-weight="700" fill="#00e5ff" filter="url(#glow)">290</text>
+<text x="14" y="68" font-size="9" fill="#5b7482">500 all time</text>
 </g><g transform="translate(406,100)">
 <polygon points="0,0 169,0 179,10 179,80 0,80" fill="#0a141c" stroke="#0e3a46"/>
 <path d="M0 10V0H10M169 0L179 10" stroke="#00e5ff" stroke-width="1.5" fill="none"/>
@@ -36,16 +36,16 @@
 </g><g transform="translate(24,196)"><polygon points="0,0 340,0 340,108 0,108" fill="#0a141c" stroke="#0e3a46"/>
 <path d="M0 10V0H10" stroke="#00e5ff" stroke-width="1.5" fill="none"/><text x="16" y="30" font-size="12"><tspan fill="#00e5ff">followers.......</tspan><tspan fill="#ffffff"> 2</tspan></text><text x="16" y="53" font-size="12"><tspan fill="#00e5ff">forks...........</tspan><tspan fill="#ffffff"> 0</tspan></text><text x="16" y="76" font-size="12"><tspan fill="#00e5ff">member since....</tspan><tspan fill="#ffffff"> Sep 2020 (6y)</tspan></text><text x="16" y="99" font-size="12"><tspan fill="#00e5ff">contributed to..</tspan><tspan fill="#ffffff"> 3 other repos</tspan></text></g><g transform="translate(376,196)"><polygon points="0,0 400,0 400,108 0,108" fill="#0a141c" stroke="#0e3a46"/>
 <path d="M0 10V0H10" stroke="#00e5ff" stroke-width="1.5" fill="none"/>
-<text x="16" y="22" font-size="9" letter-spacing="1.4" fill="#5b7482">TOP LANGUAGES</text><rect x="16" y="34" width="181.42397660818713" height="8" fill="#00e5ff"/><rect x="198.92397660818713" y="34" width="112.55847953216373" height="8" fill="#ff2bd6"/><rect x="312.98245614035085" y="34" width="32.932748538011694" height="8" fill="#22c55e"/><rect x="347.41520467836256" y="34" width="11.412280701754385" height="8" fill="#eab308"/><rect x="360.32748538011697" y="34" width="11.412280701754385" height="8" fill="#a78bfa"/><rect x="373.2397660818714" y="34" width="9.260233918128655" height="8" fill="#6b7280"/><rect x="16" y="58" width="8" height="8" fill="#00e5ff"/>
+<text x="16" y="22" font-size="9" letter-spacing="1.4" fill="#5b7482">TOP LANGUAGES</text><rect x="16" y="34" width="179.3092485549133" height="8" fill="#00e5ff"/><rect x="196.8092485549133" y="34" width="111.23988439306359" height="8" fill="#ff2bd6"/><rect x="309.5491329479769" y="34" width="32.53468208092485" height="8" fill="#22c55e"/><rect x="343.58381502890177" y="34" width="15.517341040462426" height="8" fill="#eab308"/><rect x="360.6011560693642" y="34" width="11.26300578034682" height="8" fill="#a78bfa"/><rect x="373.364161849711" y="34" width="9.135838150289016" height="8" fill="#6b7280"/><rect x="16" y="58" width="8" height="8" fill="#00e5ff"/>
 <text x="32" y="66" font-size="11" fill="#c9d6df">Kotlin</text>
-<text x="186" y="66" font-size="11" fill="#5b7482" text-anchor="end">49.7%</text><rect x="206" y="58" width="8" height="8" fill="#ff2bd6"/>
+<text x="186" y="66" font-size="11" fill="#5b7482" text-anchor="end">49.1%</text><rect x="206" y="58" width="8" height="8" fill="#ff2bd6"/>
 <text x="222" y="66" font-size="11" fill="#c9d6df">TypeScript</text>
-<text x="376" y="66" font-size="11" fill="#5b7482" text-anchor="end">31.0%</text><rect x="16" y="76" width="8" height="8" fill="#22c55e"/>
+<text x="376" y="66" font-size="11" fill="#5b7482" text-anchor="end">30.6%</text><rect x="16" y="76" width="8" height="8" fill="#22c55e"/>
 <text x="32" y="84" font-size="11" fill="#c9d6df">HTML</text>
-<text x="186" y="84" font-size="11" fill="#5b7482" text-anchor="end">9.4%</text><rect x="206" y="76" width="8" height="8" fill="#eab308"/>
-<text x="222" y="84" font-size="11" fill="#c9d6df">Jupyter Notebook</text>
-<text x="376" y="84" font-size="11" fill="#5b7482" text-anchor="end">3.5%</text><rect x="16" y="94" width="8" height="8" fill="#a78bfa"/>
-<text x="32" y="102" font-size="11" fill="#c9d6df">JavaScript</text>
+<text x="186" y="84" font-size="11" fill="#5b7482" text-anchor="end">9.2%</text><rect x="206" y="76" width="8" height="8" fill="#eab308"/>
+<text x="222" y="84" font-size="11" fill="#c9d6df">JavaScript</text>
+<text x="376" y="84" font-size="11" fill="#5b7482" text-anchor="end">4.6%</text><rect x="16" y="94" width="8" height="8" fill="#a78bfa"/>
+<text x="32" y="102" font-size="11" fill="#c9d6df">Jupyter Notebook</text>
 <text x="186" y="102" font-size="11" fill="#5b7482" text-anchor="end">3.5%</text><rect x="206" y="94" width="8" height="8" fill="#6b7280"/>
 <text x="222" y="102" font-size="11" fill="#c9d6df">Other</text>
 <text x="376" y="102" font-size="11" fill="#5b7482" text-anchor="end">2.9%</text></g><text x="776" y="330" font-size="8.5" fill="#5b7482" text-anchor="end">// last sync 2026-12-14</text>
