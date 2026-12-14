@@ -177,8 +177,8 @@ def update_readme_image_urls():
     updated = original
     for svg in PROFILE_CARDS:
         version = hashlib.sha256(svg.read_bytes()).hexdigest()[:12]
-        pattern = rf'((?:srcset|src)="){re.escape(svg.name)}(?:\?v=[0-9a-f]+)?"'
-        updated = re.sub(pattern, rf'\g<1>{svg.name}?v={version}"', updated)
+        pattern = rf'((?:srcset|src)="(?:[^"\s]*/)?{re.escape(svg.name)})(?:\?v=[0-9a-f]+)?"'
+        updated = re.sub(pattern, rf'\g<1>?v={version}"', updated)
     if updated != original:
         readme.write_text(updated, encoding="utf-8")
 
