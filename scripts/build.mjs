@@ -8,7 +8,6 @@ import header from './modules/header.mjs';
 import links from './modules/links.mjs';
 import stats from './modules/stats.mjs';
 import city from './modules/city.mjs';
-import koi from './modules/koi.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const config = JSON.parse(await readFile(path.join(root, 'config.json'), 'utf8'));
@@ -24,7 +23,7 @@ const cache = {};
 const ctx = { config, get: (k) => (cache[k] ??= loaders[k]()) };
 
 let failed = 0;
-for (const m of [header, links, stats, city, koi]) {
+for (const m of [header, links, stats, city]) {
   if (config.modules[m.name] === false) continue;
   try {
     const files = await m.render(ctx);

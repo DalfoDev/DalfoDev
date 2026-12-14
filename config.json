@@ -17,7 +17,6 @@
     "header": true,
     "links": true,
     "stats": true,
-    "city": true,
-    "koi": true
+    "city": true
   }
 }
