@@ -7,19 +7,24 @@ today.py then only refreshes the numbers inside them.
 from xml.sax.saxutils import escape
 
 # ----------------------------- EDIT THESE -----------------------------
-TITLE = "class Dominic : Engineer"
+TITLE = "class Dominic:"
 INFO = [
-    ("Name", "Dominic Alfonso"),
+    ("OS", "macOS"),
     ("Uptime", None),
-    ("Education", "CS & ML @ CSULB '27"),
-    ("Role", "Full-stack software engineer"),
-    ("", ""),
-    ("Languages", "Elixir, TypeScript, Kotlin"),
+    ("Kernel", "Full-stack software engineer"),
+    ("IDE", "VS Code (future Vim Warrior)"),
     ("Focus", "Real-time systems"),
-    ("Former internships", "True Anomaly & RazeMath"),
+    ("", ""),
+    ("Languages.Programming", "Elixir, TypeScript, Kotlin"),
+    ("Languages.Computer", "HTML, CSS, SQL, JSON"),
+    ("", ""),
+    ("Hobbies.Hardware", "[Raspberry Pi, Arduino]"),
+    ("", ""),
+    ("Internships", "True Anomaly & RazeMath"),
 ]
 CONTACT = [
-    ("LinkedIn", "linkedin.com/in/dominic-alfonso/"),
+    ("Email.Personal", "dom.alfo@outlook.com"),
+    ("LinkedIn", "dominic-alfonso"),
 ]
 LINE_WIDTH = 58             # characters per row on the right side (dot leaders pad to this)
 # -----------------------------------------------------------------------

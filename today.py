@@ -20,6 +20,8 @@ import requests
 from dateutil import relativedelta
 from lxml import etree
 
+from make_svg import dots
+
 # ----------------------------- EDIT THIS -----------------------------
 BIRTHDAY = datetime.datetime(2005, 2, 12)
 # ---------------------------------------------------------------------
@@ -156,7 +158,7 @@ def write_svg(path, stats):
     tree = etree.parse(path)
     root = tree.getroot()
     set_text(root, "age_data", stats["age"])
-    set_text(root, "age_data_dots", " " + "." * max(3, 36 - len(stats["age"])) + " ")
+    set_text(root, "age_data_dots", dots("Uptime", stats["age"]))
     justify(root, "repo_data", stats["repos"], 6)
     justify(root, "contrib_data", stats["contrib"])
     justify(root, "star_data", stats["stars"], 14)
