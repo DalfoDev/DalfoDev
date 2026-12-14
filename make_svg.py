@@ -97,13 +97,9 @@ def build(theme_name, t, art):
     # Repos + contributed on one line, like the original
     add('<tspan class="key">Repos</tspan>:<tspan class="cc" id="repo_data_dots"> .... </tspan>'
         '<tspan class="value" id="repo_data">0</tspan> {<tspan class="key">Contributed</tspan>: '
-        '<tspan class="value" id="contrib_data">0</tspan>} | '
-        '<tspan class="key">Stars</tspan>:<tspan class="cc" id="star_data_dots"> .. </tspan>'
-        '<tspan class="value" id="star_data">0</tspan>')
-    add('<tspan class="key">Commits</tspan>:<tspan class="cc" id="commit_data_dots"> .... </tspan>'
-        '<tspan class="value" id="commit_data">0</tspan> | '
-        '<tspan class="key">Followers</tspan>:<tspan class="cc" id="follower_data_dots"> .. </tspan>'
-        '<tspan class="value" id="follower_data">0</tspan>')
+        '<tspan class="value" id="contrib_data">0</tspan>}')
+    add('<tspan class="key">Commits</tspan>:<tspan class="cc" id="commit_data_dots"> .. </tspan>'
+        '<tspan class="value" id="commit_data">0</tspan>')
     add('<tspan class="key">Lines of Code on GitHub</tspan>:<tspan class="cc" id="loc_data_dots"> .. </tspan>'
         '<tspan class="value" id="loc_data">0</tspan> ('
         '<tspan class="addColor" id="loc_add">0</tspan><tspan class="addColor">++</tspan>, '

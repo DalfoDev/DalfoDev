@@ -1,6 +1,6 @@
 """
 Refreshes the numbers inside dark_mode.svg / light_mode.svg:
-age, repos, contributed repos, stars, followers, commits, and lines of code.
+age, repos, contributed repos, commits, and lines of code.
 
 Env vars:
     ACCESS_TOKEN  personal access token (see README notes)
@@ -58,18 +58,18 @@ def age():
 
 
 def user_info():
-    q = """query($login:String!){user(login:$login){id createdAt followers{totalCount}
+    q = """query($login:String!){user(login:$login){id createdAt
            repositories(ownerAffiliations:[OWNER]){totalCount}}}"""
     u = gql(q, {"login": USER})["user"]
-    return u["id"], u["createdAt"], u["followers"]["totalCount"], u["repositories"]["totalCount"]
+    return u["id"], u["createdAt"], u["repositories"]["totalCount"]
 
 
 def list_repos(affiliations):
-    """All repos with my commit count on the default branch, plus stars."""
+    """All repos with my commit count on the default branch."""
     q = """query($login:String!,$aff:[RepositoryAffiliation],$id:ID!,$cursor:String){
       user(login:$login){repositories(first:50,after:$cursor,ownerAffiliations:$aff){
         pageInfo{endCursor hasNextPage}
-        nodes{nameWithOwner stargazerCount isEmpty
+        nodes{nameWithOwner isEmpty
           defaultBranchRef{target{... on Commit{history(author:{id:$id}){totalCount}}}}}}}}"""
     repos, cursor = [], None
     while True:
@@ -161,9 +161,7 @@ def write_svg(path, stats):
     set_text(root, "age_data_dots", dots("Uptime", stats["age"]))
     justify(root, "repo_data", stats["repos"], 6)
     justify(root, "contrib_data", stats["contrib"])
-    justify(root, "star_data", stats["stars"], 14)
-    justify(root, "commit_data", stats["commits"], 22)
-    justify(root, "follower_data", stats["followers"], 10)
+    justify(root, "commit_data", stats["commits"], 4)
     justify(root, "loc_data", stats["loc"], 9)
     set_text(root, "loc_add", fmt(stats["add"]))
     set_text(root, "loc_del", fmt(stats["del"]))
@@ -186,10 +184,7 @@ def update_readme_image_urls():
 
 
 if __name__ == "__main__":
-    USER_ID, created, followers, repo_count = user_info()
-
-    owned = list_repos(["OWNER"])
-    stars = sum(r["stargazerCount"] for r in owned)
+    USER_ID, created, repo_count = user_info()
     everything = list_repos(AFFILIATIONS)
 
     cache = load_cache()
@@ -211,8 +206,8 @@ if __name__ == "__main__":
     save_cache(cache)
 
     stats = {
-        "age": age(), "repos": repo_count, "contrib": len(everything), "stars": stars,
-        "followers": followers, "commits": total_commits(created),
+        "age": age(), "repos": repo_count, "contrib": len(everything),
+        "commits": total_commits(created),
         "loc": add_total - del_total, "add": add_total, "del": del_total,
     }
     for svg in PROFILE_CARDS:
