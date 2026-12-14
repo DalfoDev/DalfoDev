@@ -10,9 +10,11 @@ Lines of code are cached locally in cache/loc.json. The cache can contain privat
 repository names and is ignored by Git.
 """
 import datetime
+import hashlib
 import json
 import os
-import sys
+import re
+from pathlib import Path
 
 import requests
 from dateutil import relativedelta
@@ -166,6 +168,21 @@ def write_svg(path, stats):
     tree.write(path, encoding="utf-8", xml_declaration=True)
 
 
+PROFILE_CARDS = (Path("dark_mode.svg"), Path("light_mode.svg"))
+
+
+def update_readme_image_urls():
+    readme = Path("README.md")
+    original = readme.read_text(encoding="utf-8")
+    updated = original
+    for svg in PROFILE_CARDS:
+        version = hashlib.sha256(svg.read_bytes()).hexdigest()[:12]
+        pattern = rf'((?:srcset|src)="){re.escape(svg.name)}(?:\?v=[0-9a-f]+)?"'
+        updated = re.sub(pattern, rf'\g<1>{svg.name}?v={version}"', updated)
+    if updated != original:
+        readme.write_text(updated, encoding="utf-8")
+
+
 if __name__ == "__main__":
     USER_ID, created, followers, repo_count = user_info()
 
@@ -196,6 +213,7 @@ if __name__ == "__main__":
         "followers": followers, "commits": total_commits(created),
         "loc": add_total - del_total, "add": add_total, "del": del_total,
     }
-    for svg in ("dark_mode.svg", "light_mode.svg"):
+    for svg in PROFILE_CARDS:
         write_svg(svg, stats)
+    update_readme_image_urls()
     print(json.dumps(stats, indent=2))
