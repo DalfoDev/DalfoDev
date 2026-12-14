@@ -34,8 +34,8 @@ jobs:
         run: .git-koi-source/target/release/git-koi collect "$KOI_LOGIN" --output "$RUNNER_TEMP/koi-snapshot.json"
       - name: Render the koi
         env:
-          KOI_BODY: asagi
-          KOI_SIZE: 768x256
+          KOI_BODY: platinum
+          KOI_SIZE: 384x256
           KOI_SCALE: "4"
         run: >-
           .git-koi-source/target/release/git-koi render "$RUNNER_TEMP/koi-snapshot.json"
