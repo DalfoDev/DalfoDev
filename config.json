@@ -1,0 +1,23 @@
+{
+  "github": { "login": "DalfoDev" },
+  "header": {
+    "node": "Dominic",
+    "org": "CSULB '27",
+    "name": "DOMINIC ALFONSO",
+    "lines": [
+      "full-stack software engineer · cs & ml @ {org}",
+      "elixir, typescript, kotlin & real-time systems",
+      "former swe intern @ true anomaly & razemath"
+    ]
+  },
+  "links": [
+    { "id": "linkedin", "icon": "in",  "label": "LinkedIn", "handle": "in/dominic-alfonso/" }
+  ],
+  "modules": {
+    "header": true,
+    "links": true,
+    "stats": true,
+    "city": true,
+    "koi": true
+  }
+}
