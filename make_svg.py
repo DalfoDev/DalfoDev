@@ -7,8 +7,7 @@ today.py then only refreshes the numbers inside them.
 from xml.sax.saxutils import escape
 
 # ----------------------------- EDIT THESE -----------------------------
-USERNAME = "dominic"
-HOST = "DalfoDev"
+TITLE = "class Dominic : Engineer"
 INFO = [
     ("Name", "Dominic Alfonso"),
     ("Uptime", None),
@@ -70,11 +69,13 @@ def build(theme_name, t, art):
         dtag = f'<tspan class="cc" id="{dots_id}">{d}</tspan>' if dots_id else f'<tspan class="cc">{d}</tspan>'
         add(f'<tspan class="key">{escape(key)}</tspan>:{dtag}{vtag}{extra}')
 
-    def header(text):
-        add(f'{escape(text)} <tspan class="cc">{"-" * max(1, LINE_WIDTH - len(text) - 1)}</tspan>')
+    def header(text, highlight=False):
+        label = escape(text)
+        if highlight:
+            label = f'<tspan class="key">{label}</tspan>'
+        add(f'{label} <tspan class="cc">{"-" * max(1, LINE_WIDTH - len(text) - 1)}</tspan>')
 
-    add(f'<tspan class="key">{USERNAME}</tspan>@<tspan class="key">{HOST}</tspan> '
-        f'<tspan class="cc">{"-" * (LINE_WIDTH - len(USERNAME) - len(HOST) - 2)}</tspan>')
+    header(TITLE, highlight=True)
     for k, v in INFO:
         if not k:
             add("")
