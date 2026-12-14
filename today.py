@@ -78,13 +78,25 @@ def list_repos(affiliations):
         cursor = block["pageInfo"]["endCursor"]
 
 
+# First-parent Git numstat totals for node_modules paths in these commits.
+DEPENDENCY_CHANGES = {
+    "BeachThetaTau/Beach-Theta-Tau-Website": {
+        "56c0b6283b0fc71493fbe2f3bb3147db83ee0440": (1_781_756, 0),
+        "2bf4ac57efb62df96781d5de5f04ea6f1cfc5213": (39, 24_460),
+        "6a7cfbc7ff3a1579bb549caf77a59e924e02cb20": (17, 17),
+    },
+}
+LOC_CACHE_VERSION = 2
+
+
 def crawl_loc(full_name):
     """Additions/deletions from commits I authored on the default branch."""
     owner, name = full_name.split("/")
     q = """query($owner:String!,$name:String!,$id:ID!,$cursor:String){
       repository(owner:$owner,name:$name){defaultBranchRef{target{... on Commit{
         history(first:100,after:$cursor,author:{id:$id}){pageInfo{endCursor hasNextPage}
-          nodes{additions deletions}}}}}}}"""
+          nodes{oid additions deletions}}}}}}}"""
+    dependency_changes = DEPENDENCY_CHANGES.get(full_name, {})
     add = dele = 0
     cursor = None
     while True:
@@ -94,8 +106,9 @@ def crawl_loc(full_name):
             return 0, 0
         h = ref["target"]["history"]
         for n in h["nodes"]:
-            add += n["additions"]
-            dele += n["deletions"]
+            dependency_additions, dependency_deletions = dependency_changes.get(n["oid"], (0, 0))
+            add += n["additions"] - dependency_additions
+            dele += n["deletions"] - dependency_deletions
         if not h["pageInfo"]["hasNextPage"]:
             return add, dele
         cursor = h["pageInfo"]["endCursor"]
@@ -176,9 +189,9 @@ if __name__ == "__main__":
         ref = r["defaultBranchRef"]
         mine = ref["target"]["history"]["totalCount"] if ref and ref["target"] else 0
         entry = cache.get(name)
-        if entry is None or entry["commits"] != mine:
+        if entry is None or entry["commits"] != mine or entry.get("version") != LOC_CACHE_VERSION:
             a, d = crawl_loc(name) if mine else (0, 0)
-            entry = cache[name] = {"commits": mine, "add": a, "del": d}
+            entry = cache[name] = {"commits": mine, "add": a, "del": d, "version": LOC_CACHE_VERSION}
             save_cache(cache)           # persist as we go so a crash doesn't lose progress
         add_total += entry["add"]
         del_total += entry["del"]
