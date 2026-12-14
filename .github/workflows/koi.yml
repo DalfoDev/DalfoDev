@@ -1,5 +1,3 @@
-# Copy into your profile repository as .github/workflows/koi.yml, then embed
-# <img src="koi/koi.gif" width="256" alt="My koi"> in its README.md.
 name: Koi
 
 on:
@@ -20,19 +18,32 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: yalongwastaken/git-koi@v1
+      # Build from a pinned revision with custom pond size and export scale.
+      - uses: actions/checkout@v7
         with:
-          body: white
-          output-dir: koi
-          # To write a line about today's koi into README.md between
-          # <!-- koi-line:start --> and <!-- koi-line:end --> markers:
-          #   readme-path: README.md
+          repository: yalongwastaken/git-koi
+          ref: 02d95380388fac1075da98cb65953e425116e0be
+          path: .git-koi-source
+          persist-credentials: false
+      - name: Build git-koi
+        run: cargo +stable build --manifest-path .git-koi-source/Cargo.toml --locked --release
+      - name: Collect public activity
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KOI_LOGIN: ${{ github.repository_owner }}
+        run: .git-koi-source/target/release/git-koi collect "$KOI_LOGIN" --output "$RUNNER_TEMP/koi-snapshot.json"
+      - name: Render the koi
+        env:
+          KOI_BODY: asagi
+          KOI_SIZE: 768x256
+          KOI_SCALE: "4"
+        run: >-
+          .git-koi-source/target/release/git-koi render "$RUNNER_TEMP/koi-snapshot.json"
+          --output-dir koi --body "$KOI_BODY" --size "$KOI_SIZE" --scale "$KOI_SCALE"
       - name: Commit the koi if it changed
         shell: bash
         run: |
           git add koi/koi.gif
-          # If you set readme-path above, also stage the README:
-          #   git add koi/koi.gif README.md
           if git diff --cached --quiet; then
             echo "The koi is unchanged; nothing to commit."
             exit 0

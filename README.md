@@ -10,6 +10,6 @@
 <img src="assets/stats.svg" width="100%" alt="GitHub stats">
 <img src="assets/city.svg" width="100%" alt="Contribution city">
 
-<img src="koi/koi.gif" width="256" alt="My koi" />
+<img src="koi/koi.gif" width="100%" alt="My koi" />
 
 </div>
