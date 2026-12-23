@@ -1,8 +1,8 @@
 <a href="https://github.com/DalfoDev">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/DalfoDev/DalfoDev/e829886678d96c4ea38d8fc5358c914e934c9b55/dark_mode.svg">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/DalfoDev/DalfoDev/e829886678d96c4ea38d8fc5358c914e934c9b55/light_mode.svg">
-    <img alt="DalfoDev's GitHub profile card" src="https://raw.githubusercontent.com/DalfoDev/DalfoDev/e829886678d96c4ea38d8fc5358c914e934c9b55/dark_mode.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/DalfoDev/DalfoDev/d1fffd57c2b8ca88a81edbbdbe1dca7cb47e75a4/dark_mode.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/DalfoDev/DalfoDev/d1fffd57c2b8ca88a81edbbdbe1dca7cb47e75a4/light_mode.svg">
+    <img alt="DalfoDev's GitHub profile card" src="https://raw.githubusercontent.com/DalfoDev/DalfoDev/d1fffd57c2b8ca88a81edbbdbe1dca7cb47e75a4/dark_mode.svg">
   </picture>
 </a>
 
